@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NodeShare</title>
+  <link rel="icon" href="/assets/icons/icon-32.png" />
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <div id="splash" class="splash" aria-label="Loading NodeShare">
+    <img src="/assets/icons/logo.svg" alt="" width="96" height="96" class="splash-logo" />
+    <div class="splash-name">NodeShare</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+  <div id="app"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

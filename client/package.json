@@ -1,0 +1,55 @@
+{
+  "name": "nodeshare",
+  "productName": "NodeShare",
+  "version": "1.0.0",
+  "description": "NodeShare desktop messenger",
+  "main": "main.js",
+  "private": true,
+  "author": "NodeShare",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build:config": "node scripts/generate-config.js",
+    "assets": "node scripts/generate-assets.js",
+    "dist": "node scripts/generate-config.js && electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "jsdom": "^25.0.1"
+  },
+  "build": {
+    "appId": "app.nodeshare.desktop",
+    "productName": "NodeShare",
+    "copyright": "NodeShare",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "build-config.json",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon.ico",
+      "artifactName": "NodeShare-${version}-portable-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "NodeShare-${version}-portable-x64.${ext}"
+    }
+  }
+}
