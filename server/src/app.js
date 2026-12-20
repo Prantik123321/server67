@@ -1,4 +1,3 @@
-
 'use strict';
 
 const express = require('express');
@@ -88,6 +87,10 @@ function createApp(overrides = {}) {
     );
 
     res.type('html').send(renderResetPage(nonce));
+  });
+
+  app.get('/', (req, res) => {
+    res.json({ name: 'NodeShare API', status: 'ok', health: '/health', docs: '/openapi.json' });
   });
 
   app.get('/openapi.json', (req, res) => {
