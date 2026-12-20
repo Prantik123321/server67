@@ -1,0 +1,24 @@
+{
+  "name": "nodeshare-server",
+  "version": "1.0.0",
+  "description": "NodeShare REST API (Express, Supabase Auth + Postgres, Cloudinary, MongoDB audit log). Deployable to Vercel from the server/ directory.",
+  "private": true,
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "docs": "node scripts/generate-docs.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\"",
+    "test:unit": "node --test --test-concurrency=1 \"tests/unit/*.test.mjs\"",
+    "test:integration": "node --test --test-concurrency=1 \"tests/integration/*.test.mjs\""
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "pg": "^8.13.1"
+  }
+}
